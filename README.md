@@ -1,6 +1,12 @@
 # hayd-wong.github.io
 
-The home page at **https://hayd-wong.github.io/**: a short about, and links to my projects.
+The home page at **https://hayd-wong.github.io/**: the coding side of my engineering portfolio, with
+my apps, smaller programs and toolbox. My main portfolio is at
+https://sites.google.com/husky.neu.edu/haydenwong-meche.
+
+Photos live in `images/`; keep them web-sized (about 640 px wide, under 200 KB).
+`images/proper-water-app.jpg` isn't shown on this page: it's the screenshot for the Proper Water
+card on my main portfolio.
 
 It's plain HTML and CSS with no build step: edit `index.html` and push to `main`, and GitHub Pages
 publishes it in about a minute (Settings → Pages → Deploy from a branch: `main`, `/ (root)`).
