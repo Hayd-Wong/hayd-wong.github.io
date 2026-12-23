@@ -11,7 +11,8 @@
     <meta property="og:description" content="The coding side of my engineering portfolio: apps, tools and small programs." />
     <meta property="og:url" content="https://hayd-wong.github.io/" />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <style>
       :root {
         --bg: #f7f5f2;
@@ -69,10 +70,8 @@
         border-bottom: 1px solid var(--line);
       }
       .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
-      .mark {
-        display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
-        background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; text-decoration: none;
-      }
+      .mark { display: inline-flex; align-items: center; flex: none; border-radius: 8px; text-decoration: none; }
+      .mark img { display: block; width: auto; height: 40px; }
       .nav ul { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
       .nav ul a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
       .nav ul a:hover { color: var(--accent); }
@@ -118,6 +117,7 @@
 
       .projects, .mini { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
       .mini { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+      .mini > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .project {
         display: flex; flex-direction: column;
         background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 18px;
@@ -157,6 +157,9 @@
       }
       @media (max-width: 520px) {
         body { font-size: 16px; }
+        .nav { gap: 8px; }
+        .nav ul { gap: 2px; }
+        .mark img { height: 32px; }
       }
     </style>
   </head>
@@ -165,7 +168,12 @@
 
     <header class="topbar">
       <nav class="nav wrap" aria-label="On this page">
-        <a class="mark" href="#top" aria-label="Back to top">HW</a>
+        <a class="mark" href="#top" aria-label="Hayden Wong, back to top">
+          <picture>
+            <source srcset="images/logo-mark-dark.png" media="(prefers-color-scheme: dark)" />
+            <img src="images/logo-mark.png" width="65" height="40" alt="" />
+          </picture>
+        </a>
         <ul>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#toolbox">Toolbox</a></li>
@@ -307,6 +315,24 @@
             </ul>
             <div class="actions">
               <a class="secondary" href="https://github.com/Hayd-Wong/terminal-snake">Code</a>
+            </div>
+          </li>
+
+          <li class="project">
+            <h3>Reusable Rocket Launch Simulation</h3>
+            <p class="kind">Python notebook · IE 4510 class project</p>
+            <p>
+              Simulates a fleet of five reusable rockets over 100 days: Markov-chain weather that grounds launches, a 10% chance of
+              failure on each launch and a refurbishment queue. It logs every day, plots the queues and tests the gaps between
+              launches against a Poisson distribution.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Simulation</li>
+              <li>Markov chains</li>
+            </ul>
+            <div class="actions">
+              <a class="secondary" href="https://github.com/Hayd-Wong/rocket-launch-simulation">Code</a>
             </div>
           </li>
         </ul>
